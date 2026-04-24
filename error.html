@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Xatolik {{ code or '' }} — Tiniq8K AI{% endblock %}
+
+{% block content %}
+<section class="error-page" aria-labelledby="err-heading">
+  <div class="error-page-inner">
+    <div class="error-code-display" aria-hidden="true">{{ code or '!' }}</div>
+    <h1 class="error-page-title" id="err-heading">Xatolik Yuz Berdi</h1>
+    <p class="error-page-msg">{{ message or "Noma'lum xatolik. Iltimos, qaytadan urinib ko'ring." }}</p>
+    <div class="error-page-actions">
+      <a href="{{ url_for('main.index') }}" class="btn btn-primary">Bosh Sahifaga Qaytish</a>
+      <button onclick="history.back()" class="btn btn-outline">Orqaga Qaytish</button>
+    </div>
+  </div>
+</section>
+{% endblock %}

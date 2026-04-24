@@ -1,0 +1,25 @@
+# Tiniq8K AI — Python Dependencies
+# =====================================
+# Core Web Framework
+Flask==3.1.3
+Werkzeug==3.1.6
+python-dotenv==1.0.1
+gunicorn==23.0.0
+
+# Image Processing (always required)
+Pillow>=10.3.0
+numpy>=1.26.0
+opencv-python-headless>=4.9.0.80
+
+# AI Super-Resolution (optional — install if GPU/CPU available)
+# Uncomment the lines below to enable Real-ESRGAN:
+# torch>=2.2.0
+# torchvision>=0.17.0
+# basicsr>=1.4.2
+# realesrgan>=0.3.0
+# facexlib>=0.3.0
+# gfpgan>=1.3.8
+
+# Utilities
+requests>=2.31.0
+tqdm>=4.66.0

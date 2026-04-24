@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}Natija — Tiniq8K AI{% endblock %}
+{% block meta_desc %}Rasmingiz muvaffaqiyatli 8K sifatiga o'tkazildi. Natijani ko'ring va yuklab oling.{% endblock %}
+
+{% block content %}
+<section class="result-section" aria-labelledby="result-heading">
+  <div class="result-inner">
+
+    <!-- Header -->
+    <div class="result-header">
+      <div class="success-badge" role="status" aria-live="polite">
+        <span class="success-pulse" aria-hidden="true"></span>
+        <span>✓ Muvaffaqiyatli yakunlandi!</span>
+      </div>
+      <h1 class="result-title" id="result-heading">
+        Rasmingiz <span class="gradient-text">8K</span> Ga Aylandi!
+      </h1>
+      <p class="result-subtitle">
+        {{ job.in_info.width }}×{{ job.in_info.height }}px kiriş →
+        <strong class="text-accent">{{ job.out_w }}×{{ job.out_h }}px</strong> chiqish
+      </p>
+    </div>
+
+    <!-- Comparison Slider -->
+    <div class="comparison-wrapper" aria-label="Oldin va keyin taqqoslash">
+      <div
+        class="comparison-slider"
+        id="comparison-slider"
+        role="slider"
+        aria-label="Oldin/Keyin ko'rsatkichi"
+        aria-valuenow="50"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        tabindex="0"
+      >
+        <!-- AFTER (bottom layer, full width) -->
+        <div class="cs-after">
+          <img
+            src="{{ url_for('main.preview', filename=job.thumb_out) }}"
+            alt="8K to'liq sifatli rasm (keyin)"
+            class="cs-img"
+            id="after-img"
+          />
+          <div class="cs-label cs-label-right" aria-hidden="true">Keyin · 8K AI</div>
+        </div>
+
+        <!-- BEFORE (top layer, clipped) -->
+        <div class="cs-before" id="cs-before-panel">
+          <img
+            src="{{ url_for('main.preview', filename=job.thumb_in) }}"
+            alt="Asl past sifatli rasm (oldin)"
+            class="cs-img"
+            id="before-img"
+          />
+          <div class="cs-label cs-label-left" aria-hidden="true">Oldin · Asl</div>
+        </div>
+
+        <!-- Handle -->
+        <div class="cs-handle" id="cs-handle" aria-hidden="true">
+          <div class="cs-handle-line"></div>
+          <div class="cs-handle-btn">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M7 5 L2 10 L7 15" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M13 5 L18 10 L13 15" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="cs-handle-line"></div>
+        </div>
+      </div>
+      <p class="comparison-hint" aria-hidden="true">← Surish uchun bosib ushlab süren →</p>
+    </div>
+
+    <!-- Stats row -->
+    <div class="result-stats" role="list" aria-label="Rasm statistikasi">
+      <div class="rstat" role="listitem">
+        <span class="rstat-label">Kirish o'lchami</span>
+        <span class="rstat-val">{{ job.in_info.width }} × {{ job.in_info.height }}</span>
+      </div>
+      <div class="rstat" role="listitem">
+        <span class="rstat-label">Chiqish o'lchami</span>
+        <span class="rstat-val text-accent">{{ job.out_w }} × {{ job.out_h }}</span>
+      </div>
+      <div class="rstat" role="listitem">
+        <span class="rstat-label">Kattalashtirish</span>
+        <span class="rstat-val">
+          {% set scale = (job.out_w / job.in_info.width) %}
+          {{ "%.1f"|format(scale) }}×
+        </span>
+      </div>
+      <div class="rstat" role="listitem">
+        <span class="rstat-label">Fayl hajmi</span>
+        <span class="rstat-val">{{ job.out_info.size_mb }} MB</span>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="result-actions">
+      <a
+        href="{{ url_for('main.download', filename=job.output_filename) }}"
+        class="btn btn-primary btn-xl"
+        id="download-btn"
+        aria-label="8K rasmni PNG formatida yuklab olish"
+        download
+      >
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+          <path d="M11 3 L11 15 M7 11 L11 15 L15 11" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M3 19 L19 19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        8K PNG Yuklab Olish
+      </a>
+
+      <a href="{{ url_for('main.index') }}" class="btn btn-outline btn-xl" id="new-image-btn">
+        Yangi Rasm Yuklash
+      </a>
+    </div>
+
+    <!-- Tips -->
+    <div class="result-tips" role="note" aria-label="Maslahatlar">
+      <p class="tips-title">💡 Maslahatlar</p>
+      <ul class="tips-list">
+        <li>8K PNG faylini Adobe Photoshop, GIMP yoki istalgan professional dasturda oching.</li>
+        <li>Matn yoki logo aniq chiqmagan bo'lsa, yangi rasm bilan yana urinib ko'ring.</li>
+        <li>Natija 24 soatdan keyin serverdan o'chiriladi — hoziroq saqlang!</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/slider.js') }}"></script>
+{% endblock %}
